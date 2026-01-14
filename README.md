@@ -2,8 +2,6 @@
 Interactive JavaScript balloon game
 
 
-# Balloon Burst Game Prototype
-
 This project is a small HTML and JavaScript based game prototype
 developed as part of an internship assignment.
 
