@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Balloon Burst Game</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+    <style>
+        body {
+            margin: 0;
+            background: #cce7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        #game-container {
+            position: relative;
+            width: 800px;
+            height: 600px;
+        }
+        
+        #game {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .pump-button {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            background: #4CAF50;
+            border-radius: 50%;
+            border: 4px solid white;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+        
+        .pump-button:active {
+            transform: scale(0.95);
+            background: #388E3C;
+        }
+        
+        .pump-icon {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        
+        .pump-text {
+            font-size: 14px;
+        }
+        
+        .score-display {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            z-index: 100;
+        }
+        
+        .instruction {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            color: #333;
+            max-width: 300px;
+            z-index: 100;
+        }
+        
+        .fill-bar {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 20px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 100;
+        }
+        
+        .fill-progress {
+            height: 100%;
+            width: 0%;
+            background: #4CAF50;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <div id="game"></div>
+        
+        <div class="score-display">
+            Score: <span id="score">0</span>
+        </div>
+        
+        <div class="instruction" id="instruction">
+            Hold the pump button to inflate balloon!
+        </div>
+        
+        <div class="fill-bar">
+            <div class="fill-progress" id="fillBar"></div>
+        </div>
+        
+        <button class="pump-button" id="pumpBtn">
+            <div class="pump-icon">💨</div>
+            <div class="pump-text">PUMP AIR</div>
+        </button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
